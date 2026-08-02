@@ -19,6 +19,7 @@ public class TelaPrincipal extends JFrame {
     JMenuItem menuPesquisarEquipamento;
     JMenuItem menuEmprestarEquipamento;
     JMenuItem menuListarEquipamento;
+    JMenuItem menuRemoverEquipamento;
 
     public TelaPrincipal() {
         setTitle("Sistema de Gerenciamento de Equipamentos TI");
@@ -65,7 +66,7 @@ public class TelaPrincipal extends JFrame {
 
         JMenu menuEquipamentos = new JMenu("Equipamentos");
         menuCadastrarEquipamento = new JMenuItem("Cadastrar Equipamento");
-        JMenuItem menuRemoverEquipamento = new JMenuItem("Remover Equipamento");
+        menuRemoverEquipamento = new JMenuItem("Remover Equipamento");
         menuListarEquipamento = new JMenuItem("Listar Equipamentos");
         menuEmprestarEquipamento = new JMenuItem("Emprestar Equipamento");
         JMenuItem menuDevolverEquipamento = new JMenuItem("Devolver Equipamento");

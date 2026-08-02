@@ -8,47 +8,49 @@ public class TelaInicial extends JFrame {
 
     public TelaInicial() {
         setTitle("Sistema de Gerenciamento de Equipamentos de TI");
-        setSize(550, 600);
+        setSize(550, 650);
         setLocationRelativeTo(null);
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         getContentPane().setBackground(new Color(20, 35, 100));
         setLayout(new BorderLayout());
 
-        // ---------- Painel do topo (só imagem) ----------
         JPanel painelTopo = new JPanel();
         painelTopo.setLayout(new BoxLayout(painelTopo, BoxLayout.Y_AXIS));
         painelTopo.setBackground(new Color(20, 35, 100));
-        painelTopo.setBorder(new EmptyBorder(25, 20, 20, 20));
+        painelTopo.setBorder(new EmptyBorder(20, 20, 15, 20));
 
-        JLabel labelImagem = criarLabelImagem("/imgs/logo.png", 520, 320);
+        JLabel labelImagem = criarLabelImagem("/imgs/logo.png", 480, 280);
         labelImagem.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         painelTopo.add(labelImagem);
 
-        // ---------- Painel dos botões ----------
         JPanel painelBotoes = new JPanel();
         painelBotoes.setLayout(new BoxLayout(painelBotoes, BoxLayout.Y_AXIS));
         painelBotoes.setBackground(new Color(20, 35, 100));
-        painelBotoes.setBorder(new EmptyBorder(10, 40, 30, 40));
+        painelBotoes.setBorder(new EmptyBorder(10, 40, 25, 40));
 
         JButton botaoCadastrar = criarBotao("Cadastrar Equipamento");
         JButton botaoPesquisar = criarBotao("Pesquisar Equipamento");
         JButton botaoEmprestar = criarBotao("Emprestar Equipamento");
         JButton botaoListar = criarBotao("Listar Equipamentos");
+        JButton botaoRemover = criarBotao("Remover Equipamento");
 
         painelBotoes.add(botaoCadastrar);
-        painelBotoes.add(Box.createRigidArea(new Dimension(0, 12)));
+        painelBotoes.add(Box.createRigidArea(new Dimension(0, 10)));
         painelBotoes.add(botaoPesquisar);
-        painelBotoes.add(Box.createRigidArea(new Dimension(0, 12)));
+        painelBotoes.add(Box.createRigidArea(new Dimension(0, 10)));
         painelBotoes.add(botaoEmprestar);
-        painelBotoes.add(Box.createRigidArea(new Dimension(0, 12)));
+        painelBotoes.add(Box.createRigidArea(new Dimension(0, 10)));
         painelBotoes.add(botaoListar);
+        painelBotoes.add(Box.createRigidArea(new Dimension(0, 10)));
+        painelBotoes.add(botaoRemover);
 
         botaoCadastrar.addActionListener(e -> executarAcaoRapida(t -> t.menuCadastrarEquipamento));
         botaoPesquisar.addActionListener(e -> executarAcaoRapida(t -> t.menuPesquisarEquipamento));
         botaoEmprestar.addActionListener(e -> executarAcaoRapida(t -> t.menuEmprestarEquipamento));
         botaoListar.addActionListener(e -> executarAcaoRapida(t -> t.menuListarEquipamento));
+        botaoRemover.addActionListener(e -> executarAcaoRapida(t -> t.menuRemoverEquipamento));
 
         add(painelTopo, BorderLayout.CENTER);
         add(painelBotoes, BorderLayout.SOUTH);
