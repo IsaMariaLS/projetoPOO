@@ -83,6 +83,11 @@ public class TelaInicial extends JFrame {
     private void executarAcaoRapida(java.util.function.Function<TelaPrincipal, JMenuItem> extrairItem) {
         TelaPrincipal telaPrincipal = new TelaPrincipal();
         extrairItem.apply(telaPrincipal).doClick();
+        try {
+            telaPrincipal.salvarDados();
+        } catch (java.io.IOException ex) {
+            JOptionPane.showMessageDialog(this, "Erro ao salvar: " + ex.getMessage());
+        }
         telaPrincipal.dispose();
     }
 }

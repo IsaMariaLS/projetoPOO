@@ -7,7 +7,7 @@ import java.util.HashMap;
 public class GravadorDeDados {
 
     public static final String ARQUIVO_EQUIPAMENTOS = "equipamentos.dat";
-    public Object recuperarEquipamentos;
+
 
     public void salvar(Map<String, Equipamento> inventario) throws IOException{
        ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(ARQUIVO_EQUIPAMENTOS));

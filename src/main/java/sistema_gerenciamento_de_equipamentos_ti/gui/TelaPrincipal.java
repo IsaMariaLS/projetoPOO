@@ -15,7 +15,6 @@ public class TelaPrincipal extends JFrame {
     private Inventario inventario;
     JMenuBar barraDeMenu = new JMenuBar();
 
-
     JMenuItem menuCadastrarEquipamento;
     JMenuItem menuPesquisarEquipamento;
     JMenuItem menuEmprestarEquipamento;
@@ -44,7 +43,6 @@ public class TelaPrincipal extends JFrame {
             inventario = new SistemaInventario(true);
         }
 
-        // ---------- Menu Arquivo ----------
         JMenu menuArquivo = new JMenu("Arquivo");
         JMenuItem menuSalvar = new JMenuItem("Salvar Dados");
         JMenuItem menuSair = new JMenuItem("Sair");
@@ -65,7 +63,6 @@ public class TelaPrincipal extends JFrame {
 
         menuSair.addActionListener(e -> sairDoSistema());
 
-        // ---------- Menu Equipamentos ----------
         JMenu menuEquipamentos = new JMenu("Equipamentos");
         menuCadastrarEquipamento = new JMenuItem("Cadastrar Equipamento");
         JMenuItem menuRemoverEquipamento = new JMenuItem("Remover Equipamento");
@@ -90,7 +87,6 @@ public class TelaPrincipal extends JFrame {
         menuDevolverEquipamento.addActionListener(
                 new InventarioDevolverController(inventario, this));
 
-        // ---------- Submenu Pesquisar ----------
         JMenu menuPesquisar = new JMenu("Pesquisar");
         menuPesquisarEquipamento = new JMenuItem("Por Patrimônio");
         JMenuItem menuPesquisarCategoria = new JMenuItem("Por Categoria");
@@ -115,6 +111,10 @@ public class TelaPrincipal extends JFrame {
         barraDeMenu.add(menuEquipamentos);
         barraDeMenu.add(menuPesquisar);
         setJMenuBar(barraDeMenu);
+    }
+
+    public void salvarDados() throws IOException {
+        inventario.salvarDados();
     }
 
     private void sairDoSistema() {
